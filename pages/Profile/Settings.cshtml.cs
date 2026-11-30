@@ -29,10 +29,10 @@ namespace ManagementPanel.Pages.Profile
 
             public IFormFile? NewImage { get; set; }
 
-            [Display(Name = "First Name")]
+            [Display(Name = "First name")]
             public string? FName { get; set; }
 
-            [Display(Name = "Last Name")]
+            [Display(Name = "Last name")]
             public string? LName { get; set; }
 
             [Display(Name = "Email")]
@@ -40,12 +40,12 @@ namespace ManagementPanel.Pages.Profile
             [EmailAddress]
             public string Email { get; set; } = string.Empty;
 
-            [Display(Name = "Phone Number")]
+            [Display(Name = "Phone number")]
             [DataType(DataType.PhoneNumber)]
             [RegularExpression(@"^[0-9]{11}", ErrorMessage = "Phone number should contain 11 digits")]
             public string? PhoneNumber { get; set; }
 
-            [Display(Name = "Current Password")]
+            [Display(Name = "Current password")]
             [Required(ErrorMessage = "Please enter your password")]
             [DataType(DataType.Password)]
             public string Password { get; set; } = string.Empty;

@@ -128,6 +128,37 @@ p {
     padding: 20px;
   }
 }
+
+.card-style .add-user-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 20px;
+    background: #4CAF50;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+}
+
+.card-style .add-user-btn i {
+    font-size: 18px;
+}
+
+.card-style .add-user-btn:hover {
+    background: #388E3C;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(76, 175, 80, 0.3);
+}
+
+.card-style .add-user-btn:active {
+    transform: translateY(0);
+}
+
 .card-style .jvm-zoom-btn {
   position: absolute;
   display: inline-flex;

@@ -24,10 +24,10 @@ namespace ManagementPanel.Pages.Account
         public RegisterInput Input { get; set; } = new();
         public class RegisterInput
         {
-            [Display(Name = "First Name")]
+            [Display(Name = "First name")]
             public string? FName { get; set; }
 
-            [Display(Name = "Last Name")]
+            [Display(Name = "Last name")]
             public string? LName { get; set; }
 
             [Required(ErrorMessage = "Please enter your email")]
@@ -35,7 +35,7 @@ namespace ManagementPanel.Pages.Account
             [EmailAddress(ErrorMessage = "Email format is incorrect")]
             public string Email { get; set; } = string.Empty;
 
-            [Display(Name = "Phone Number")]
+            [Display(Name = "Phone number")]
             [DataType(DataType.PhoneNumber)]
             [RegularExpression(@"^[0-9]{11}", ErrorMessage = "Phone number should contain 11 digits")]
             public string? PhoneNumber { get; set; }
@@ -46,12 +46,12 @@ namespace ManagementPanel.Pages.Account
             public string Password { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "Please repeat your password")]
-            [Display(Name = "Confirm Password")]
+            [Display(Name = "Confirm password")]
             [DataType(DataType.Password)]
             [Compare(nameof(Password), ErrorMessage = "Password does not match with the repeat of it")]
             public string ConfirmPassword { get; set; } = string.Empty;
 
-            [Display(Name = "Profile Image")]
+            [Display(Name = "Profile image")]
             [DataType(DataType.ImageUrl, ErrorMessage = "File format is incorrect")]
             public IFormFile? ProfileImage { get; set; }
         }

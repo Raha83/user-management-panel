@@ -5,13 +5,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using ManagementPanel.Models;
 
-namespace ManagementPanel.Pages.Dashboard
+namespace ManagementPanel.Pages.Users
 {
-    [Authorize(Roles = "Admin")]
-    public class UserListModel : PageModel
+    public class IndexModel : PageModel
     {
         private readonly UserManager<User> _userManager;
-        public UserListModel(UserManager<User> userManager)
+        public IndexModel(UserManager<User> userManager)
         {
             _userManager = userManager;
         }

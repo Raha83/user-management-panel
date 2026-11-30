@@ -24,12 +24,12 @@ namespace ManagementPanel.Pages.Account
         public string? Token { get; set; }
         public class ResetInput
         {
-            [Display(Name = "New Password")]
+            [Display(Name = "New password")]
             [Required(ErrorMessage = "Please enter your new password")]
             [DataType(DataType.Password)]
             public string? Password { get; set; }
 
-            [Display(Name = "Confirm Password")]
+            [Display(Name = "Confirm password")]
             [Required(ErrorMessage = "Please repeat your password")]
             [DataType(DataType.Password)]
             [Compare(nameof(Password), ErrorMessage = "Password does not match with the repeat of it")]
