@@ -8,6 +8,5 @@ namespace ManagementPanel.Models
         public string? LName { get; set; }
         public string? ProfileImage { get; set; }
         public bool IsActive { get; set; }
-        public virtual ICollection<Role> Roles { get; set; } = null!;
     }
 }
