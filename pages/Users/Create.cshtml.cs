@@ -4,26 +4,29 @@ using ManagementPanel.Models;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace ManagementPanel.Pages.Users
 {
     public class CreateModel : PageModel
     {
         private readonly UserManager<User> _userManager;
+        private readonly RoleManager<Role> _roleManager;
 
-        public CreateModel(UserManager<User> userManager)
+        public CreateModel(UserManager<User> userManager, RoleManager<Role> roleManager)
         {
             _userManager = userManager;
-        }
-
-        public IActionResult OnGet()
-        {
-            return Page();
+            _roleManager = roleManager;
         }
 
         [BindProperty]
         public CreateInput Input { get; set; } = default!;
 
+        [BindProperty]
+        public List<string> SelectedRoles { get; set; } = null!;
+
+        public List<SelectListItem> RoleOptions { get; set; } = null!;
         public class CreateInput
         {
             [Display(Name = "First name")]
@@ -59,6 +62,18 @@ namespace ManagementPanel.Pages.Users
 
             [Display(Name = "Active")]
             public bool IsActive { get; set; }
+        }
+
+        public async Task OnGetAsync()
+        {
+            var roles = await _roleManager.Roles.ToListAsync();
+            RoleOptions = roles.Select(role => new SelectListItem
+            {
+                Text = role.Name,
+                Value = role.Name
+            }).ToList();
+
+            SelectedRoles = new List<string> { "User" };
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -113,6 +128,7 @@ namespace ManagementPanel.Pages.Users
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
+                    await _userManager.AddToRolesAsync(user, SelectedRoles);
                     await _userManager.AddClaimsAsync(user, new List<Claim>
                 {
                     new Claim("FName",user.FName ?? ""),

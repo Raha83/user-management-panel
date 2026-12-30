@@ -4,6 +4,20 @@
     Layout = "_layout";
     ViewData["title"] = "User Create";
 }
+@section Styles {
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+    <script>
+        new TomSelect("#SelectedRoles", {
+            plugins: ['remove_button'],
+            placeholder: "Select roles...",
+            maxOptions: null,
+            closeAfterSelect: false
+        });
+    </script>
+}
 
 <section class="section">
     <div class="container-fluid">
@@ -27,6 +41,17 @@
                 <form method="post" enctype="multipart/form-data">
                     <div class="profile-info">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="input-style-1">
+                            <label asp-for="SelectedRoles">Roles</label>
+                            <select asp-for="SelectedRoles" asp-items="Model.RoleOptions" id="SelectedRoles"
+                                    class="form-select w-100" multiple>
+                            </select>
+                        </div>
+                        <div class="input-style-1">
+                            <label asp-for="Input.ProfileImage"></label>
+                            <input asp-for="Input.ProfileImage" placeholder="Image" accept=".jpg, .png, .jpeg, .webp" />
+                            <span asp-validation-for="Input.ProfileImage" class="text-danger"></span>
+                        </div>
                         <div class="input-style-1">
                             <label asp-for="Input.FName"></label>
                             <input asp-for="Input.FName" placeholder="First name" />
@@ -56,11 +81,6 @@
                             <label asp-for="Input.ConfirmPassword"></label>
                             <input asp-for="Input.ConfirmPassword" placeholder="Password" />
                             <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-                        </div>
-                        <div class="input-style-1">
-                            <label asp-for="Input.ProfileImage"></label>
-                            <input asp-for="Input.ProfileImage" placeholder="Image" accept=".jpg, .png, .jpeg, .webp" />
-                            <span asp-validation-for="Input.ProfileImage" class="text-danger"></span>
                         </div>
                         <div class="form-check checkbox-style mb-30">
                             <input asp-for="Input.IsActive" class="form-check-input" type="checkbox"
