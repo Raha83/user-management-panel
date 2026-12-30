@@ -2,7 +2,7 @@ using MailKit.Net.Smtp;
 using MimeKit;
 using Microsoft.Extensions.Options;
 
-namespace ManagementPanel.Services
+namespace ManagementPanel.Services.EmailService
 {
     public class EmailSender
     {

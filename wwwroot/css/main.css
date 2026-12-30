@@ -1753,14 +1753,18 @@ h6,
   color: #365CF5;
 }
 .table .lead-info {
-  min-width: 200px;
+  min-width: 132px;
 }
 .table .lead-email {
   min-width: 150px;
   white-space: nowrap;
 }
 .table .lead-phone {
-  min-width: 160px;
+  min-width: 126px;
+}
+.table .lead-role {
+  min-width: 105px;
+  white-space: nowrap;
 }
 .table .lead-company {
   min-width: 180px;

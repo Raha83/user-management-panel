@@ -42,6 +42,9 @@
                                     <th class="lead-phone">
                                         <h6>Phone No</h6>
                                     </th>
+                                    <th class="lead-role">
+                                        <h6>Roles</h6>
+                                    </th>
                                     <th>
                                         <h6>Action</h6>
                                     </th>
@@ -49,7 +52,7 @@
                                 <!-- end table row-->
                             </thead>
                             <tbody>
-                                @foreach (var user in Model.users)
+                                @foreach (var user in Model.Users)
                                 {
                                     <tr>
                                         <td class="min-width">
@@ -89,6 +92,12 @@
                                                 <p></p>
                                             </td>
                                         }
+                                        @{
+                                            var userRoles = Model.UserRoles.FirstOrDefault(x => x.Email == user.Email);
+                                        }
+                                        <td class="min-width">
+                                            <p>@(userRoles != null ? string.Join(", ", userRoles.Roles) : "No Role")</p>
+                                        </td>
                                         <td>
                                             <div class="action">
                                                 <button class="text-danger">

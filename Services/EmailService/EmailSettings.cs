@@ -1,4 +1,4 @@
-namespace ManagementPanel.Services
+namespace ManagementPanel.Services.EmailService
 {
     public class EmailSettings
     {
